@@ -1,0 +1,11 @@
+project: savantenvs/esp-at
+target: fuzz_web_server
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_web_server/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_web_server
+    libfuzzer: true
+    timeout: 2
